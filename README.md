@@ -1,4 +1,4 @@
-# news_app
+# theindtimes_app
 
 A new Flutter project.
 
