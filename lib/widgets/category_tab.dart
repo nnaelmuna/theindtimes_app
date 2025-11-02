@@ -34,7 +34,7 @@ class CategoryTab extends StatelessWidget {
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               ),
             ),
-            const SizedBox(height: 4), // Spasi antara Teks dan Garis Bawah
+            const SizedBox(height: 4),
             // Underline animated
             AnimatedContainer(
               duration: const Duration(milliseconds: 300),
