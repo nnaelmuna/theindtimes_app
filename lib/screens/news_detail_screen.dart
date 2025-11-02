@@ -58,7 +58,9 @@ class NewsDetailScreen extends StatelessWidget {
                 icon: Icon(Icons.share),
                 onPressed: () => _shareArticle(),
               ),
-              PopupMenuButton(
+              PopupMenuButton<String>(
+                color: AppColors.primary,
+                elevation: 0,
                 onSelected: (value) {
                   switch (value) {
                     case 'copy_link':
@@ -70,13 +72,17 @@ class NewsDetailScreen extends StatelessWidget {
                   }
                 },
                 itemBuilder: (context) => [
-                  PopupMenuItem(
+                  PopupMenuItem<String>(
                     value: 'copy_link',
                     child: Row(
                       children: [
                         Icon(Icons.copy,),
                         SizedBox(width: 8),
-                        Text('Copy Link')
+                        Text('Copy Link',
+                          style: TextStyle(
+                            color: Colors.white
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -86,10 +92,14 @@ class NewsDetailScreen extends StatelessWidget {
                       children: [
                         Icon(Icons.open_in_browser),
                         SizedBox(height: 8),
-                        Text('Open in browser'),
+                        Text('Open in browser',
+                          style: TextStyle(
+                            color: Colors.white
+                          ),
+                        ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               )
             ],
@@ -100,7 +110,7 @@ class NewsDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // source and date
+                  // Source and Date
                   Row(
                     children: [
                       if (article.source?.name != null) ... [
@@ -155,7 +165,7 @@ class NewsDetailScreen extends StatelessWidget {
                         fontSize: 16,
                         height: 1.5
                       ),
-                    )
+                    ),
                   ],
                   SizedBox(height: 20),
                   //content
@@ -226,6 +236,7 @@ class NewsDetailScreen extends StatelessWidget {
         'Success',
         'Link copied to clipbord!',
         snackPosition: SnackPosition.BOTTOM,
+        margin: const EdgeInsets.only(bottom: 40, left: 16, right: 16),
         duration: Duration(seconds: 2)
       );
     }
@@ -242,7 +253,8 @@ class NewsDetailScreen extends StatelessWidget {
         Get.snackbar(
           'Error',
           "Couldn't open the link",
-          snackPosition: SnackPosition.BOTTOM
+          snackPosition: SnackPosition.BOTTOM,
+          margin: const EdgeInsets.only(bottom: 40, left: 16, right: 16),
         );
       }
     }

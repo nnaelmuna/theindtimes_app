@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:theindtimes_app/models/news_article.dart';
 import 'package:theindtimes_app/services/news_services.dart';
@@ -5,6 +6,8 @@ import 'package:theindtimes_app/utils/constants.dart';
 
 class NewsController extends GetxController {
   final NewsServices _newsService = NewsServices();
+
+  final ScrollController scrollController = ScrollController();
 
   // Observable variables
   final _isLoading = false.obs;
@@ -23,6 +26,12 @@ class NewsController extends GetxController {
   void onInit() {
     super.onInit();
     fetchTopHeadlines();
+  }
+
+  @override
+  void onClose() {
+    scrollController.dispose();
+    super.onClose();
   }
 
   Future<void> fetchTopHeadlines({String? category}) async {
@@ -51,10 +60,31 @@ class NewsController extends GetxController {
     await fetchTopHeadlines();
   }
 
-  void selectCategory(String category) {
+  void selectCategory(String category, int index) {
     if (_selectedCategory.value != category) {
       _selectedCategory.value = category;
       fetchTopHeadlines(category: category);
+
+      _scrollToIndex(index);
+    }
+  }
+
+  void _scrollToIndex(int index) {
+    if (!scrollController.hasClients) return;
+    
+    const double estimatedItemWidth = 90.0; 
+    double targetOffset = index * estimatedItemWidth;
+    
+    final maxScroll = scrollController.position.maxScrollExtent;
+    final safeOffset = targetOffset.clamp(0.0, maxScroll);
+
+    // Pastikan controller sudah terpasang ke ListView sebelum mencoba scroll
+    if (scrollController.hasClients) {
+      scrollController.animateTo(
+        safeOffset,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeOutCubic,
+      );
     }
   }
 

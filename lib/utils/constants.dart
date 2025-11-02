@@ -25,7 +25,7 @@ class Constants {
   static const String defaultCountry = 'us';
 
   // app info
-  static const String appName = 'News App';
+  static const String appName = 'The Indonesia Times App';
   static const String version = '1.0.0';
 }
 

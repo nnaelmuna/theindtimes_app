@@ -50,7 +50,7 @@ class MyApp extends StatelessWidget {
           titleSmall: TextStyle(fontFamily: 'EBGaramond'),
 
           labelLarge: TextStyle(fontFamily: 'EBGaramond'),
-        )
+        ),
       ),
       initialRoute: AppPages.INITIAL,
       getPages: AppPages.routes,
@@ -58,4 +58,5 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
     );
   }
+  
 }

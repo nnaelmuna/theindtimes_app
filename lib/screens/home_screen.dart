@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:theindtimes_app/controllers/news_controller.dart';
 import 'package:theindtimes_app/routes/app_pages.dart';
 import 'package:theindtimes_app/utils/app_colors.dart';
-import 'package:theindtimes_app/widgets/category_chip.dart';
+import 'package:theindtimes_app/widgets/category_tab.dart';
 import 'package:theindtimes_app/widgets/loading_shimmer.dart';
 import 'package:theindtimes_app/widgets/news_card.dart';
 
@@ -15,8 +15,13 @@ class HomeScreen extends GetView<NewsController>{
   Widget build(BuildContext context) {
    return Scaffold(
       appBar: AppBar(
-        title: Text('News App'),
+        title: Text('The Indonesia Times',
+        style: Theme.of(context).textTheme.headlineSmall?. copyWith(
+          color: Colors.white,
+        ),
+        ),
         centerTitle: true,
+        
         actions: [
           IconButton(
             icon: Icon(Icons.search),
@@ -28,19 +33,23 @@ class HomeScreen extends GetView<NewsController>{
         children: [
           // categories
           Container(
-            height: 60,
-            color: Colors.white,
+            height: 50,
+            color: AppColors.primary,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              controller: controller.scrollController,
+              padding: EdgeInsets.symmetric(horizontal: 16),
               itemCount: controller.categories.length,
               itemBuilder: (context, index) {
                 final category = controller.categories[index];
-                return Obx(() => CategoryChip( // obx itu observable
-                  label: category.capitalize ?? category, // ?? -> default value
-                  isSelected: controller.selectedCategory == category,
-                  onTap: () => controller.selectCategory(category),
-                ));
+
+                return Obx(() {
+                  return CategoryTab( // obx itu observable
+                    label: category.capitalize ?? category, // ?? -> default value
+                    isSelected: controller.selectedCategory == category,
+                    onTap: () => controller.selectCategory(category, index),
+                  );
+                });
               },
             ),
           ),
